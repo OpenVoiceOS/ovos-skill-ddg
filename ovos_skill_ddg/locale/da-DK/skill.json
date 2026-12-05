@@ -1,0 +1,17 @@
+{
+  "skill_id": "ovos-skill-ddg.openvoiceos",
+  "source": "https://github.com/OpenVoiceOS/ovos-skill-ddg",
+  "name": "DuckDuckGo",
+  "description": "Besvarer faktuelle spørgsmål med DuckDuckGo Instant Answers.",
+  "examples": [
+    "søg på duck duck go efter Marie Curie",
+    "spørg duck duck go hvornår Albert Einstein blev født",
+    "slå Eiffeltårnet op på duck duck go"
+  ],
+  "tags": [
+    "duckduckgo",
+    "søgning",
+    "spørgsmål-og-svar",
+    "information"
+  ]
+}
