@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.0a1](https://github.com/OpenVoiceOS/ovos-skill-ddg/tree/0.7.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-ddg/compare/0.6.0a4...0.7.0a1)
+
+**Merged pull requests:**
+
+- feat\(locale\): require the DuckDuckGo name for search\_duck [\#180](https://github.com/OpenVoiceOS/ovos-skill-ddg/pull/180) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.6.0a4](https://github.com/OpenVoiceOS/ovos-skill-ddg/tree/0.6.0a4) (2026-10-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-ddg/compare/0.6.0a3...0.6.0a4)
