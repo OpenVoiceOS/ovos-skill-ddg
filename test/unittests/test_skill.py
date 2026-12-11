@@ -79,13 +79,13 @@ class TestHandleSearch(unittest.TestCase):
             self.skill.handle_search(self._msg())
         self.skill.gui.show_animated_image.assert_called_once_with("duck.gif")
 
-    def test_gui_animation_not_shown_for_remote_session(self):
+    def test_gui_animation_shown_for_remote_session(self):
         self.skill.engine.query.return_value = [("Answer.", 0.9)]
         with patch("ovos_skill_ddg.SessionManager") as sm:
             sm.get.return_value.session_id = "remote-abc"
             sm.get.return_value.lang = "en-US"
             self.skill.handle_search(self._msg())
-        self.skill.gui.show_animated_image.assert_not_called()
+        self.skill.gui.show_animated_image.assert_called_once_with("duck.gif")
 
     def test_query_called_with_correct_lang(self):
         self.skill.engine.query.return_value = [("Answer.", 0.9)]
@@ -104,14 +104,14 @@ class TestHandleSearch(unittest.TestCase):
             self.skill.handle_search(self._msg("Newton"))
         self.skill._show_gui.assert_called_once_with("Newton", "en-US")
 
-    def test_show_gui_not_called_for_remote_session(self):
+    def test_show_gui_called_for_remote_session(self):
         self.skill.engine.query.return_value = [("Answer.", 0.9)]
         self.skill._show_gui = MagicMock()
         with patch("ovos_skill_ddg.SessionManager") as sm:
             sm.get.return_value.session_id = "remote-abc"
             sm.get.return_value.lang = "en-US"
             self.skill.handle_search(self._msg("Newton"))
-        self.skill._show_gui.assert_not_called()
+        self.skill._show_gui.assert_called_once_with("Newton", "en-US")
 
 
 # ---------------------------------------------------------------------------
@@ -206,14 +206,14 @@ class TestFallback(unittest.TestCase):
             self.skill.handle_fallback(self._msg("who is Einstein"))
         self.skill._show_gui.assert_called_once_with("who is Einstein", "en-US")
 
-    def test_show_gui_not_called_for_remote_session(self):
+    def test_show_gui_called_for_remote_session(self):
         self.skill.engine.query.return_value = [("Answer.", 0.9)]
         self.skill._show_gui = MagicMock()
         with patch("ovos_skill_ddg.SessionManager") as sm:
             sm.get.return_value.session_id = "remote-xyz"
             sm.get.return_value.lang = "en-US"
             self.skill.handle_fallback(self._msg("who is Einstein"))
-        self.skill._show_gui.assert_not_called()
+        self.skill._show_gui.assert_called_once_with("who is Einstein", "en-US")
 
 
 # ---------------------------------------------------------------------------
@@ -233,12 +233,12 @@ class TestCqCallback(unittest.TestCase):
             self.skill.cq_callback("Marie Curie", "She was a scientist.", "en-US")
         self.skill._show_gui.assert_called_once_with("Marie Curie", "en-US")
 
-    def test_show_gui_not_called_for_remote_session(self):
+    def test_show_gui_called_for_remote_session(self):
         with patch("ovos_skill_ddg.SessionManager") as sm:
             sm.get.return_value.session_id = "remote-xyz"
             sm.get.return_value.lang = "en-US"
             self.skill.cq_callback("Marie Curie", "She was a scientist.", "en-US")
-        self.skill._show_gui.assert_not_called()
+        self.skill._show_gui.assert_called_once_with("Marie Curie", "en-US")
 
 
 # ---------------------------------------------------------------------------
