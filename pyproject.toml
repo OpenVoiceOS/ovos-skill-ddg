@@ -13,7 +13,7 @@ dependencies = [
     "ovos-utils>=0.7.0,<1.0.0",
     "ovos-bus-client>=2.11.30a1,<3.0.0",
     "ovos-workshop>=8.2.1a1,<10.0.0",
-    "ovos-plugin-manager>=2.1.0,<3.0.0",
+    "ovos-plugin-manager>=2.1.0,<4.0.0",
     "ovos-ddg-plugin>=0.1.0a1,<2.0.0",
 ]
 
