@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.1a1](https://github.com/OpenVoiceOS/ovos-skill-ddg/tree/0.7.1a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-ddg/compare/0.7.0a1...0.7.1a1)
+
+**Merged pull requests:**
+
+- fix: show GUI pages for every session [\#186](https://github.com/OpenVoiceOS/ovos-skill-ddg/pull/186) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- translate\(da-DK\): add skill.json [\#185](https://github.com/OpenVoiceOS/ovos-skill-ddg/pull/185) ([andlo](https://github.com/andlo))
+
 ## [0.7.0a1](https://github.com/OpenVoiceOS/ovos-skill-ddg/tree/0.7.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-ddg/compare/0.6.0a4...0.7.0a1)
