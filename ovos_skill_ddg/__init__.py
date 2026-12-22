@@ -48,8 +48,7 @@ class DuckDuckGoSkill(FallbackSkill):
         """Handle an explicit 'search DuckDuckGo for …' intent."""
         query = message.data["query"]
         sess = SessionManager.get(message)
-        if sess.session_id == "default":
-            self.gui.show_animated_image("duck.gif")
+        self.gui.show_animated_image("duck.gif")
         try:
             results = self.engine.query(query, lang=sess.lang, k=1)
         except Exception as e:
@@ -58,18 +57,15 @@ class DuckDuckGoSkill(FallbackSkill):
         if results:
             answer, _ = results[0]
             self.speak(answer)
-            if sess.session_id == "default":
-                self._show_gui(query, sess.lang)
+            self._show_gui(query, sess.lang)
         else:
-            if sess.session_id == "default":
-                self._show_gui(query, sess.lang)
+            self._show_gui(query, sess.lang)
             self.speak_dialog("no_answer")
 
     def cq_callback(self, utterance: str, answer: str, lang: str):
         """Show the GUI image after a common-query answer is spoken."""
         sess = SessionManager.get()
-        if sess.session_id == "default":
-            self._show_gui(utterance, sess.lang)
+        self._show_gui(utterance, sess.lang)
 
     @common_query(callback=cq_callback)
     def match_common_query(self, phrase: str, lang: str) -> Optional[Tuple[str, float]]:
@@ -110,8 +106,7 @@ class DuckDuckGoSkill(FallbackSkill):
         if results:
             answer, _ = results[0]
             self.speak(answer)
-            if sess.session_id == "default":
-                self._show_gui(utterance, sess.lang)
+            self._show_gui(utterance, sess.lang)
             return True
         return False
 

@@ -36,6 +36,12 @@ The skill sends queries to the DuckDuckGo Instant Answers API through [ovos-ddg-
 
 The skill detects blacklisted domains (weather, reminders, alarms, timers, music, calls) with per-locale vocabulary files and routes them to the matching skill instead.
 
+## Screens and sessions
+
+The skill shows an image for the answer. It sends the image page with the session of the user who asks, and the GUI service uses that session to select the screen.
+
+This needs `ovos-gui>=1.6.0a1` on the device that runs the GUI service. An older version, such as the stable release 1.3.4, ignores the session. It shows the page of a satellite user on the screen of the local device.
+
 ## Supported languages
 
 37 locales cover all languages in the DuckDuckGo API locale mapping.
