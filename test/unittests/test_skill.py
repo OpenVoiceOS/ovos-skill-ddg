@@ -3,10 +3,12 @@ Unit tests for DuckDuckGoSkill.
 
 Uses FakeBus and mocked DuckDuckGoRetrievalEngine — no network, no OVOS daemon required.
 """
+import threading
 import unittest
 from unittest.mock import MagicMock, patch
 
 from ovos_bus_client.message import Message
+from ovos_bus_client.session import Session
 from ovos_utils.fakebus import FakeBus
 
 
@@ -112,6 +114,16 @@ class TestHandleSearch(unittest.TestCase):
             sm.get.return_value.lang = "en-US"
             self.skill.handle_search(self._msg("Newton"))
         self.skill._show_gui.assert_called_once_with("Newton", "en-US")
+
+    def test_show_gui_called_for_remote_session_without_answer(self):
+        self.skill.engine.query.return_value = []
+        self.skill._show_gui = MagicMock()
+        with patch("ovos_skill_ddg.SessionManager") as sm:
+            sm.get.return_value.session_id = "remote-abc"
+            sm.get.return_value.lang = "en-US"
+            self.skill.handle_search(self._msg("Newton"))
+        self.skill._show_gui.assert_called_once_with("Newton", "en-US")
+        self.skill.speak_dialog.assert_called_once_with("no_answer")
 
 
 # ---------------------------------------------------------------------------
@@ -270,6 +282,63 @@ class TestShowGui(unittest.TestCase):
         self.skill.engine.get_image.return_value = None
         self.skill._show_gui("Eiffel Tower", "fr-FR")
         self.skill.engine.get_image.assert_called_once_with("Eiffel Tower", lang="fr-FR")
+
+
+# ---------------------------------------------------------------------------
+# GUI messages on the bus
+# ---------------------------------------------------------------------------
+
+class TestGuiMessagesKeepSession(unittest.TestCase):
+    """ovos-gui selects the screen by the session in the message context. A page
+    without the caller's session opens on the screen of the local device."""
+
+    IMAGE = "https://example.org/newton.png"
+
+    def setUp(self):
+        self.skill = _make_skill()
+        self.skill.engine.query.return_value = [("Isaac Newton was a physicist.", 0.9)]
+        self.skill.engine.get_image.return_value = self.IMAGE
+        self.gui_messages = []
+        for topic in ("gui.value.set", "gui.page.show"):
+            self.skill.bus.on(topic, self.gui_messages.append)
+
+    def _emit(self, topic, data, session_id):
+        context = {"session": Session(session_id, lang="en-US").serialize()}
+        self.skill.bus.emit(Message(topic, data, context))
+
+    def _assert_image_page_sent_to(self, session_id):
+        self.assertEqual([m.msg_type for m in self.gui_messages],
+                         ["gui.value.set", "gui.page.show"])
+        values, page = self.gui_messages
+        self.assertEqual(values.data["image"], self.IMAGE)
+        self.assertEqual(page.data["page_names"], ["SYSTEM_ImageFrame"])
+        for message in self.gui_messages:
+            self.assertEqual(message.context["session"]["session_id"], session_id)
+
+    def test_search(self):
+        for session_id in ("remote-abc", "default"):
+            with self.subTest(session_id=session_id):
+                self.gui_messages.clear()
+                self._emit("test.ddg:search_duck.intent", {"query": "Newton"}, session_id)
+                self._assert_image_page_sent_to(session_id)
+
+    def test_search_without_answer(self):
+        self.skill.engine.query.return_value = []
+        self._emit("test.ddg:search_duck.intent", {"query": "Newton"}, "remote-abc")
+        self._assert_image_page_sent_to("remote-abc")
+
+    def test_fallback(self):
+        # workshop runs the fallback handler in its own thread
+        done = threading.Event()
+        self.skill.bus.once("ovos.skills.fallback.test.ddg.response", lambda _: done.set())
+        self._emit("ovos.skills.fallback.test.ddg.request", {"utterance": "Newton"}, "remote-abc")
+        self.assertTrue(done.wait(10))
+        self._assert_image_page_sent_to("remote-abc")
+
+    def test_common_query_callback(self):
+        self._emit("question:action.test.ddg",
+                   {"phrase": "Newton", "answer": "Isaac Newton was a physicist."}, "remote-abc")
+        self._assert_image_page_sent_to("remote-abc")
 
 
 if __name__ == "__main__":
