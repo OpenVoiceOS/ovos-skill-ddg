@@ -1,66 +1,58 @@
-# <img src='./gui/all/ddg.png' card_color='#de5833' width='50' height='50' style='vertical-align:bottom'/> DuckDuckGo
+# DuckDuckGo
+<!-- agent-hint
+covers: what the DuckDuckGo skill does, how to install it, what to say to it, and its setting
+source: ovos_skill_ddg/__init__.py, ovos_skill_ddg/locale/, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-This OVOS skill answers factual questions with [DuckDuckGo Instant Answers](https://duckduckgo.com/api). It uses [ovos-ddg-plugin](https://github.com/OpenVoiceOS/ovos-ddg-plugin) to query the API and extract facts from the results.
-
-![](./gui/all/logo.png)
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) skill answers factual questions with [DuckDuckGo Instant Answers](https://duckduckgo.com/api). [ovos-ddg-plugin](https://github.com/OpenVoiceOS/ovos-ddg-plugin) sends the request and reads the result. The skill sends the words of the question to `api.duckduckgo.com`.
 
 ## Install
 
 ```bash
-pip install ovos-skill-ddg
+uv pip install --prerelease=allow ovos-skill-ddg
 ```
 
-## Examples
+Run the command in the environment that runs OpenVoiceOS, then restart OpenVoiceOS. The `--prerelease=allow` flag is necessary for two reasons. These pages describe a prerelease of the skill. ovos-ddg-plugin has only prereleases.
 
-* "search DuckDuckGo for Stephen Hawking"
-* "who is Marie Curie"
-* "what is the Eiffel Tower"
-* "when was Albert Einstein born"
-* "Isaac Newton"
+The skill needs an internet connection. It needs no API key.
 
-## How it works
+## What to say
 
-The skill takes part in three OVOS pipeline stages.
+| You say | Result | It answers |
+| :--- | :--- | :--- |
+| "search duck duck go for Marie Curie" | asks DuckDuckGo about Marie Curie | the DuckDuckGo text, or "I couldn't find an answer on DuckDuckGo." |
+| "ask duck duck go when was Albert Einstein born" | asks for one fact about Albert Einstein | the DuckDuckGo text, or "I couldn't find an answer on DuckDuckGo." |
+| "look up the Eiffel Tower on duck duck go" | asks DuckDuckGo about the Eiffel Tower | the DuckDuckGo text, or "I couldn't find an answer on DuckDuckGo." |
+| "who is Marie Curie" | answers through the common query or fallback path | the DuckDuckGo text, or nothing from this skill |
+| "what is the Eiffel Tower" | answers through the common query or fallback path | the DuckDuckGo text, or nothing from this skill |
 
-| Pipeline | Trigger | Priority |
-|---|---|---|
-| **Padacioso intent** (`search_duck.intent`) | Explicit "search DuckDuckGo for …" phrases | High |
-| **Common Query** | Open factual questions routed by the common-query pipeline | none |
-| **Fallback** | Any utterance not claimed by another skill | 90 (last resort) |
+The "not found" answer has more than one wording, and the skill picks one. The skill speaks the DuckDuckGo text and does not translate it.
 
-The skill sends queries to the DuckDuckGo Instant Answers API through [ovos-ddg-plugin](https://github.com/OpenVoiceOS/ovos-ddg-plugin). The plugin handles:
+Other languages have their own sentences: "pesquisa no duckduckgo por Isaac Newton" (pt-PT), "cherche Marie Curie sur DuckDuckGo" (fr-FR), "suche bei duckduckgo nach Isaac Newton" (de-DE). [Voice commands](docs/voice-commands.md) has more.
 
-- **Infobox field extraction**: structured facts (birthdate, nationality, occupation, …) matched with locale-aware Padacioso intents
-- **Abstract text**: encyclopedic summary sentences
-- **Keyword extraction fallback**: when a conversational phrase returns no result, the skill extracts keywords and re-queries (this needs `ovos-rake-keyword-extractor` or a compatible plugin)
+The skill refuses a question that contains a word of its weather list. It also refuses some questions that contain words such as "play" or "call". [How the skill answers](docs/answers.md#refused-words) lists the words.
 
-The skill detects blacklisted domains (weather, reminders, alarms, timers, music, calls) with per-locale vocabulary files and routes them to the matching skill instead.
+## Settings
 
-## Screens and sessions
+The settings file is `~/.config/mycroft/skills/ovos-skill-ddg.openvoiceos/settings.json`. Restart OpenVoiceOS after a change.
 
-The skill shows an image for the answer. It sends the image page with the session of the user who asks, and the GUI service uses that session to select the screen.
+| Key | Default | Effect |
+| :--- | :--- | :--- |
+| `keyword_extractor` | `ovos-rake-keyword-extractor` | The plugin that takes a keyword from the sentence when DuckDuckGo has no summary for the question |
 
-This needs `ovos-gui>=1.6.0a1` on the device that runs the GUI service. An older version, such as the stable release 1.3.4, ignores the session. It shows the page of a satellite user on the screen of the local device.
+The default extractor installs with ovos-ddg-plugin.
 
-## Supported languages
+## Documentation
 
-37 locales cover all languages in the DuckDuckGo API locale mapping.
-
-`ar bg ca cs da de el en es et fi fil fr he hr hu id it ja ko lt lv ms nb nl pl pt ro ru sk sl sv th tr uk vi zh`
-
-## Related projects
-
-* [ovos-ddg-plugin](https://github.com/OpenVoiceOS/ovos-ddg-plugin): the query and answer-extraction backend this skill uses
-
-## Category
-**Information**
-
-## Tags
-#duckduckgo
-#query
-#search-engine
-#searchengine
+| Page | What you get there |
+| :--- | :--- |
+| [Voice commands](docs/voice-commands.md) | the sentences that name DuckDuckGo, and examples by language |
+| [How the skill answers](docs/answers.md) | the three answer paths, the refused words, the screen, and the fallback priority |
+| [OpenVoiceOS technical manual](https://openvoiceos.github.io/beta-technical-manual/skill-examples-fun/) | this skill among the other skills of its group |
 
 ## License
 
-Apache-2.0
+[Apache License 2.0](LICENSE)
