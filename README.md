@@ -33,7 +33,7 @@ The "not found" answer has more than one wording, and the skill picks one. The s
 
 Other languages have their own sentences: "pesquisa no duckduckgo por Isaac Newton" (pt-PT), "cherche Marie Curie sur DuckDuckGo" (fr-FR), "suche bei duckduckgo nach Isaac Newton" (de-DE). [Voice commands](docs/voice-commands.md) has more.
 
-The skill refuses a question that contains a word of its weather list. It also refuses some questions that contain words such as "play" or "call". [How the skill answers](docs/answers.md#refused-words) lists the words.
+The skill refuses a question that contains a word of its weather list, except in Japanese, Chinese and Thai. It also refuses some questions that contain words such as "play" or "call". [How the skill answers](docs/answers.md#refused-words) lists the words.
 
 ## Settings
 

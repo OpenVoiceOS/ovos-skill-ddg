@@ -30,7 +30,7 @@ flowchart LR
 
 The default `intents.pipeline` list of `mycroft.conf` does not contain `ovos-common-query-pipeline-plugin`. [ovos-common-query-pipeline-plugin](https://github.com/OpenVoiceOS/ovos-common-query-pipeline-plugin) picks the best answer of all the skills. To use the common query path, add it to the list before `ovos-fallback-pipeline-plugin-medium`. When it is after that entry, the fallback path of this skill takes the sentence first.
 
-The skill accepts a sentence on the fallback path before it asks DuckDuckGo. When DuckDuckGo then has no answer, the pipeline stops at this skill. No other fallback skill gets the sentence, and you hear nothing.
+The skill accepts a sentence on the fallback path before it asks DuckDuckGo. When DuckDuckGo then has no answer, the pipeline stops at this skill. No other fallback skill gets the sentence, and you hear nothing ([issue #192](https://github.com/OpenVoiceOS/ovos-skill-ddg/issues/192)).
 
 ## The answer text
 
@@ -54,7 +54,7 @@ The English lists are:
 | `weather.voc` | weather, forecast, temperature, rain, snow, sunny, cloudy, humidity, wind |
 | `misc_blacklist.voc` | weather, forecast, remind me, reminder, alarm, timer, play music, play, volume, call |
 
-The match does not read the meaning of the sentence. A question about the volume of a sphere has the word "volume", so these two paths do not answer it. Each language has its own lists in the [locale folder](../ovos_skill_ddg/locale).
+The match does not read the meaning of the sentence. A question about the volume of a sphere has the word "volume", so these two paths do not answer it ([issue #193](https://github.com/OpenVoiceOS/ovos-skill-ddg/issues/193)). Each language has its own lists in the [locale folder](../ovos_skill_ddg/locale). Japanese, Chinese and Thai put no space between words. In a sentence of these languages, the common query and fallback paths usually do not find a refused word. They send the sentence to DuckDuckGo ([issue #849](https://github.com/OpenVoiceOS/ovos-workshop/issues/849)).
 
 ## Screen
 
