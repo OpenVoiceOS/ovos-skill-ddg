@@ -59,10 +59,13 @@ intent = decorators["intent_handler"]
 priority = ast.literal_eval(decorators["fallback_handler"].keywords[0].value)
 blacklist = ast.literal_eval(intent.keywords[0].value)
 
-check("intent file", "search_duck.intent", ast.literal_eval(intent.args[0]))
-check("intent vocabulary blacklist", ["weather"],
-      [v for v in blacklist if (LOCALE / "en-US" / f"{v}.voc").is_file()])
 answers = read("docs/answers.md")
+check("intent file",
+      re.search(r"Sentence of `([^`]+)`", read("docs/voice-commands.md")).group(1),
+      ast.literal_eval(intent.args[0]))
+check("intent vocabulary blacklist",
+      re.findall(r"`search_duck` intent refuses only the words of `(\w+)\.voc`", answers),
+      [v for v in blacklist if (LOCALE / "en-US" / f"{v}.voc").is_file()])
 check("fallback priority in the paths table",
       int(re.search(r"Fallback, priority (\d+)", answers).group(1)), priority)
 check("fallback priority in the text",

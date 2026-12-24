@@ -43,7 +43,7 @@ The settings file is `~/.config/mycroft/skills/ovos-skill-ddg.openvoiceos/settin
 | :--- | :--- | :--- |
 | `keyword_extractor` | `ovos-rake-keyword-extractor` | The plugin that takes a keyword from the sentence when DuckDuckGo has no summary for the question |
 
-The default extractor installs with ovos-ddg-plugin.
+The default extractor installs with ovos-ddg-plugin. The plugin reads the key in [`ovos_ddg_plugin/__init__.py`](https://github.com/OpenVoiceOS/ovos-ddg-plugin/blob/dev/ovos_ddg_plugin/__init__.py).
 
 ## Documentation
 

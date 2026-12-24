@@ -17,7 +17,7 @@
 
 ## Setup and tests
 
-The workflow files in `.github/workflows/` call reusable workflows of `OpenVoiceOS/gh-automations`.
+The workflow files in `.github/workflows/` call reusable workflows of `OpenVoiceOS/gh-automations`, except `conventional-label.yml`.
 
 ```bash
 uv venv
