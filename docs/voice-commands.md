@@ -64,7 +64,7 @@ The [locale folder](../ovos_skill_ddg/locale) has one folder for each language o
 
 The `pt-BR`, `eu-ES` and `gl-ES` sentence files have a note that says they are unchecked machine translations.
 
-The [region list of ovos-ddg-plugin](https://github.com/OpenVoiceOS/ovos-ddg-plugin/blob/dev/ovos_ddg_plugin/__init__.py) has no entry for Basque, Galician, Persian or Kabyle, and no region of the list is close enough to them. The skill has sentences for these four languages, but the plugin sends no request to DuckDuckGo for them. The `search_duck` intent says a line of `no_answer.dialog`. On the other two [paths](answers.md#the-three-paths), the skill gives no answer.
+The [region list of ovos-ddg-plugin](https://github.com/OpenVoiceOS/ovos-ddg-plugin/blob/dev/ovos_ddg_plugin/__init__.py) has no entry for Basque, Galician, Persian or Kabyle, and no region of the list is close enough to them. The skill has sentences for these four languages, but the plugin sends no request to DuckDuckGo for them. This is deliberate: the plugin gives no answer in a [language that no region serves](https://github.com/OpenVoiceOS/ovos-ddg-plugin#supported-locales-ddg-api). The `search_duck` intent says a line of `no_answer.dialog`. On the other two [paths](answers.md#the-three-paths), the skill gives no answer.
 
 ---
 [Home](index.md) · [Next →](answers.md)
