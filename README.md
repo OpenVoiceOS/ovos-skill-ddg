@@ -26,8 +26,8 @@ The skill needs an internet connection. It needs no API key.
 | "search duck duck go for Marie Curie" | asks DuckDuckGo about Marie Curie | the DuckDuckGo text, or "I couldn't find an answer on DuckDuckGo." |
 | "ask duck duck go when was Albert Einstein born" | asks for one fact about Albert Einstein | the DuckDuckGo text, or "I couldn't find an answer on DuckDuckGo." |
 | "look up the Eiffel Tower on duck duck go" | asks DuckDuckGo about the Eiffel Tower | the DuckDuckGo text, or "I couldn't find an answer on DuckDuckGo." |
-| "who is Marie Curie" | answers through the common query or fallback path | the DuckDuckGo text, or nothing from this skill |
-| "what is the Eiffel Tower" | answers through the common query or fallback path | the DuckDuckGo text, or nothing from this skill |
+| "who is Marie Curie" | answers through the common query or fallback path | the DuckDuckGo text, or nothing |
+| "what is the Eiffel Tower" | answers through the common query or fallback path | the DuckDuckGo text, or nothing |
 
 The "not found" answer has more than one wording, and the skill picks one. The skill speaks the DuckDuckGo text and does not translate it.
 

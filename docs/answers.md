@@ -28,7 +28,9 @@ flowchart LR
 | Common query | the common query pipeline asks the skills for an answer to a question | the skill offers no answer |
 | Fallback, priority 90 | no earlier stage of the pipeline matched the sentence | the skill says nothing |
 
-The default `intents.pipeline` list of `mycroft.conf` does not contain `ovos-common-query-pipeline-plugin`. Add it to the list to use the common query path. [ovos-common-query-pipeline-plugin](https://github.com/OpenVoiceOS/ovos-common-query-pipeline-plugin) picks the best answer of all the skills.
+The default `intents.pipeline` list of `mycroft.conf` does not contain `ovos-common-query-pipeline-plugin`. [ovos-common-query-pipeline-plugin](https://github.com/OpenVoiceOS/ovos-common-query-pipeline-plugin) picks the best answer of all the skills. To use the common query path, add it to the list before `ovos-fallback-pipeline-plugin-medium`. When it is after that entry, the fallback path of this skill takes the sentence first.
+
+The skill accepts a sentence on the fallback path before it asks DuckDuckGo. When DuckDuckGo then has no answer, the pipeline stops at this skill. No other fallback skill gets the sentence, and you hear nothing.
 
 ## The answer text
 
