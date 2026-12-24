@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.2a2](https://github.com/OpenVoiceOS/ovos-skill-ddg/tree/0.7.2a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-ddg/compare/0.7.2a1...0.7.2a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#194](https://github.com/OpenVoiceOS/ovos-skill-ddg/pull/194) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.2a1](https://github.com/OpenVoiceOS/ovos-skill-ddg/tree/0.7.2a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-ddg/compare/0.7.1a1...0.7.2a1)
